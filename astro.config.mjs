@@ -1,42 +1,35 @@
-import { defineConfig } from "astro/config";
-import sitemap from "@astrojs/sitemap";
-import starlight from "@astrojs/starlight";
-import collections from "./data/content/awesome/collections.json" with { type: "json" };
-import catalogs from "./data/content/awesome/catalogs.json" with { type: "json" };
-import hagilight from "@hagicode/hagilight-starlight";
-import { locales as hagilightLocales } from "@hagicode/hagilight-starlight/locales";
-import { hagilight as hagilightDiscovery } from "@hagicode/hagilight/integration";
-import { unified } from "@astrojs/markdown-remark";
-import rehypeRaw from "rehype-raw";
-import { normalizeCatalogTags } from "./src/catalog-tags.mjs";
-import { awesomeContent, awesomeSourceImages } from "./src/plugins/awesome-content.mjs";
+import { defineConfig } from "astro/config"
+import sitemap from "@astrojs/sitemap"
+import starlight from "@astrojs/starlight"
+import collections from "./data/content/awesome/collections.json" with { type: "json" }
+import catalogs from "./data/content/awesome/catalogs.json" with { type: "json" }
+import hagilight from "@hagicode/hagilight-starlight"
+import { locales as hagilightLocales } from "@hagicode/hagilight-starlight/locales"
+import { hagilight as hagilightDiscovery } from "@hagicode/hagilight/integration"
+import { unified } from "@astrojs/markdown-remark"
+import rehypeRaw from "rehype-raw"
+import { normalizeCatalogTags } from "./src/catalog-tags.mjs"
+import { awesomeContent, awesomeSourceImages } from "./src/plugins/awesome-content.mjs"
 
-const rawSiteUrl = process.env.SITE_URL
-  ?? (process.argv[2] === "dev" ? "http://localhost:36265" : undefined);
+const rawSiteUrl = process.env.SITE_URL ?? (process.argv[2] === "dev" ? "http://localhost:36265" : undefined)
 
 if (!rawSiteUrl) {
-  throw new Error(
-    "SITE_URL is required. Set it to an absolute HTTP(S) URL, such as http://localhost:36265.",
-  );
+  throw new Error("SITE_URL is required. Set it to an absolute HTTP(S) URL, such as http://localhost:36265.")
 }
 
-let siteUrl;
+let siteUrl
 try {
-  siteUrl = new URL(rawSiteUrl);
+  siteUrl = new URL(rawSiteUrl)
 } catch {
-  throw new Error(
-    `Invalid SITE_URL "${rawSiteUrl}". Set it to an absolute HTTP(S) URL, such as http://localhost:36265.`,
-  );
+  throw new Error(`Invalid SITE_URL "${rawSiteUrl}". Set it to an absolute HTTP(S) URL, such as http://localhost:36265.`)
 }
 
 if (siteUrl.protocol !== "http:" && siteUrl.protocol !== "https:") {
-  throw new Error(
-    `Invalid SITE_URL "${rawSiteUrl}". Set it to an absolute HTTP(S) URL, such as http://localhost:36265.`,
-  );
+  throw new Error(`Invalid SITE_URL "${rawSiteUrl}". Set it to an absolute HTTP(S) URL, such as http://localhost:36265.`)
 }
 
-const siteOrigin = siteUrl.origin;
-const siteDescription = "A practical foundation for site-owned content.";
+const siteOrigin = siteUrl.origin
+const siteDescription = "A practical foundation for site-owned content."
 const topicLabels = {
   root: "Browse by topic",
   "zh-CN": "按主题浏览",
@@ -48,14 +41,13 @@ const topicLabels = {
   "ko-KR": "주제별로 둘러보기",
   "pt-BR": "Navegar por tópico",
   "ru-RU": "Обзор по темам",
-};
-const usedTopics = [...new Set(collections.flatMap((collection) =>
-  normalizeCatalogTags(collection).tags))].sort();
+}
+const usedTopics = [...new Set(collections.flatMap((collection) => normalizeCatalogTags(collection).tags))].sort()
 const topicItems = usedTopics.map((topic) => ({
   label: catalogs[topic].labels.root,
   translations: catalogs[topic].labels,
   link: `/awesome/tags/${topic}/`,
-}));
+}))
 const sidebarLabels = {
   home: {
     "zh-CN": "首页",
@@ -90,7 +82,7 @@ const sidebarLabels = {
     "pt-BR": "Coleções e repositórios",
     "ru-RU": "Подборки и репозитории",
   },
-};
+}
 
 export default defineConfig({
   site: siteOrigin,
@@ -113,13 +105,16 @@ export default defineConfig({
         {
           label: "Awesome collections",
           translations: sidebarLabels.collections,
-          items: [{
-            label: "Collections and repositories",
-            translations: sidebarLabels.allCollections,
-            link: "/awesome/",
-          }, {
-            autogenerate: { directory: "awesome" },
-          }],
+          items: [
+            {
+              label: "Collections and repositories",
+              translations: sidebarLabels.allCollections,
+              link: "/awesome/",
+            },
+            {
+              autogenerate: { directory: "awesome" },
+            },
+          ],
         },
         {
           label: topicLabels.root,
@@ -150,6 +145,8 @@ export default defineConfig({
       ],
     }),
     sitemap(),
-    hagilightDiscovery({ llms: { summary: "A multilingual directory of curated awesome lists. Each collection page mirrors the list's README, translated into 10 languages.", maxLinksPerSection: 80 } }),
+    hagilightDiscovery({
+      llms: { summary: "A multilingual directory of curated awesome lists. Each collection page mirrors the list's README, translated into 10 languages.", maxLinksPerSection: 80 },
+    }),
   ],
-});
+})
