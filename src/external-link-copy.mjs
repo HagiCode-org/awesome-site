@@ -89,7 +89,7 @@ export const externalLinkWarningCopy = {
     invalid: "Этот веб-адрес недействителен или содержит данные для входа, поэтому его нельзя открыть отсюда.",
     fallback: "Вы покидаете Awesome Site. Мы не контролируем этот сайт. Перейти по адресу:",
   },
-};
+}
 
 /**
  * @param {string} locale
@@ -97,7 +97,7 @@ export const externalLinkWarningCopy = {
  */
 export function getExternalLinkWarningCopy(locale) {
   if (!Object.hasOwn(externalLinkWarningCopy, locale)) {
-    throw new Error(`Unsupported external-link warning locale "${locale}"`);
+    throw new Error(`Unsupported external-link warning locale "${locale}"`)
   }
-  return externalLinkWarningCopy[locale];
+  return externalLinkWarningCopy[locale]
 }

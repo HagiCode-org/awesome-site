@@ -777,16 +777,25 @@
 
 /* The map needs a content column wide enough to sit beside the copy; below that the copy keeps the row to itself. */
 @container (max-width: 40rem) {
-  .awesome-welcome-hero { grid-template-columns: minmax(0, 1fr); }
-  .awesome-welcome-art { display: none; }
+  .awesome-welcome-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .awesome-welcome-art {
+    display: none;
+  }
 }
 
 @media (max-width: 40rem) {
-  .awesome-welcome-features { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .awesome-welcome-features {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .awesome-welcome-copy { animation: awesome-arrive 600ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+  .awesome-welcome-copy {
+    animation: awesome-arrive 600ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
   /* The one authored moment: the map blooms outward from its centre, one dot after another. */
   .awesome-map-dot {
     transform-box: fill-box;
@@ -794,32 +803,66 @@
     animation: awesome-dot-bloom 900ms var(--map-ease) backwards;
     animation-delay: calc(160ms + var(--d) * 4ms + var(--k) * 22ms);
   }
-  .awesome-welcome-actions a { transition: transform 180ms ease, box-shadow 180ms ease; }
+  .awesome-welcome-actions a {
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
   .awesome-welcome-actions a:hover,
-  .awesome-welcome-actions a:focus-visible { transform: translateY(-2px); }
+  .awesome-welcome-actions a:focus-visible {
+    transform: translateY(-2px);
+  }
   .awesome-browser-rail a,
   .awesome-browser-search input,
-  .awesome-browser-groups [data-item] a { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
-  .awesome-browser-rail a::before { transition: opacity 150ms ease; }
-  .awesome-browser-groups [data-item] a::before { transition: transform 200ms var(--awesome-ease); transform-origin: top; }
-  .awesome-more summary::before { transition: transform 200ms var(--awesome-ease); }
+  .awesome-browser-groups [data-item] a {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+  .awesome-browser-rail a::before {
+    transition: opacity 150ms ease;
+  }
+  .awesome-browser-groups [data-item] a::before {
+    transition: transform 200ms var(--awesome-ease);
+    transform-origin: top;
+  }
+  .awesome-more summary::before {
+    transition: transform 200ms var(--awesome-ease);
+  }
   :root[data-awesome-filtering]::view-transition-old(root),
-  :root[data-awesome-filtering]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  :root[data-awesome-filtering]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
   :root[data-awesome-filtering]::view-transition-group(*) {
     animation-duration: 420ms;
     animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .awesome-welcome-primary:hover { box-shadow: 0 4px 18px color-mix(in srgb, var(--awesome-signal) 20%, transparent); }
+  .awesome-welcome-primary:hover {
+    box-shadow: 0 4px 18px color-mix(in srgb, var(--awesome-signal) 20%, transparent);
+  }
 }
 
 @keyframes awesome-arrive {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes awesome-dot-bloom {
-  from { opacity: 0; transform: scale(0); }
-  60% { opacity: 1; }
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  60% {
+    opacity: 1;
+  }
 }
 
 /*

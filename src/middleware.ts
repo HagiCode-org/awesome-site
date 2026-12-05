@@ -1,1 +1,1 @@
-export { recoverFallbackRoute as onRequest } from "./route-middleware";
+export { recoverFallbackRoute as onRequest } from "./route-middleware"

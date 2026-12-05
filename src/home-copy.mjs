@@ -169,7 +169,7 @@ export const welcomeCopy = {
       { title: "Связь с первоисточником", body: "Версии на сайте ссылаются на закреплённые ревизии оригиналов; остальные репозитории открываются на GitHub." },
     ],
   },
-};
+}
 
 /**
  * @param {string} locale
@@ -177,9 +177,9 @@ export const welcomeCopy = {
  */
 export function getWelcomeCopy(locale) {
   if (!Object.hasOwn(welcomeCopy, locale)) {
-    throw new Error(`Unsupported welcome locale "${locale}"`);
+    throw new Error(`Unsupported welcome locale "${locale}"`)
   }
-  return welcomeCopy[locale];
+  return welcomeCopy[locale]
 }
 
 export const browserCopy = {
@@ -303,11 +303,11 @@ export const browserCopy = {
     moreNote: "Только ссылки; содержимое остаётся на GitHub.",
     stars: "звёзд",
   },
-};
+}
 
 export function getBrowserCopy(locale) {
   if (!Object.hasOwn(browserCopy, locale)) {
-    throw new Error(`Unsupported browser locale "${locale}"`);
+    throw new Error(`Unsupported browser locale "${locale}"`)
   }
-  return browserCopy[locale];
+  return browserCopy[locale]
 }
