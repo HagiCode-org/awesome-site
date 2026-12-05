@@ -3,10 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=24.0.0",
-    "pnpm": ">=12.16.1"
-  },
   "scripts": {
     "dev": "astro dev",
     "predev": "pnpm run content:prepare",
@@ -41,7 +37,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=12.16.1"
   },
   "packageManager": "pnpm@12.16.1"
 }
