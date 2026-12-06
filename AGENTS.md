@@ -52,6 +52,8 @@ Requires Node.js 24+ and Git with submodule support. `SITE_URL` (absolute HTTP(S
 
 The publish workflow runs on push to `main`: validates `vars.SITE_URL` (non-loopback HTTPS origin), builds, runs fast tests, assembles `.deploy/gh-pages/` (`dist/`, `esa.jsonc`, `wrangler.jsonc`) and force-pushes it as a single orphan commit to `gh-pages`. To roll back, revert the source commit on `main`; never reset `gh-pages`.
 
+Commit and push to `origin` (the NAS). `.gitea/workflows/sync-main.yml` on the NAS keeps GitHub's `main` following the NAS `main` (fast-forward only, every 30 minutes and on push to `main`); do not push to GitHub yourself.
+
 ## References
 
 - `README.md`
