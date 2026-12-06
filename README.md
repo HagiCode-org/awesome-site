@@ -9,7 +9,7 @@ Part of the [HagiCode](https://hagicode.com/) ecosystem. HagiCode is an AI workb
 
 ## Highlights
 
-- **76 hosted collections** across topics, each with its own page and a topic-based browser on the home page.
+- **75 hosted collections** across topics, each with its own page and a topic-based browser on the home page.
 - **10 reading languages**: English plus `zh-CN`, `zh-Hant`, `fr-FR`, `de-DE`, `es-ES`, `ja-JP`, `ko-KR`, `pt-BR`, and `ru-RU`, all with full translated editions, search, and RSS feeds.
 - **Close to the source.** Hosted editions are reviewed mirrors of pinned upstream READMEs, with provenance and license links. Repositories that are not hosted open on GitHub.
 - **Safe outbound links.** Links to untrusted sites show a localized confirmation with the exact destination before you leave.
