@@ -143,12 +143,12 @@ void test("built pages use Awesome Site identity, local routes, shared shell, an
   assert.match(home, /data-hagilight-analytics="fiftyOneLa"/u)
   assert.doesNotMatch(home, /googletagmanager\.com\/gtag\/js|sdk\.51\.la\/js-sdk/u)
   assertExternalLinkWarning(home, "root")
-  assertExternalLinkWarning(notFound, "root")
 
   assert.ok(home.includes(`rel="canonical" href="${siteUrl}/"`))
   assert.match(mainContent(home), /href="\/awesome\/awesome-github-profile-readme\/"/u)
-  assert.match(notFound, /404/u)
-  assert.match(notFound, /href="\/"/u)
+  // The 404 page is the unified Hagilight 404 and redirect page, not this site's own page.
+  assert.match(notFound, /data-hagilight-not-found-page/u)
+  assert.match(notFound, /data-hagilight-not-found/u)
   assert.match(robots, new RegExp(`Sitemap: ${siteUrl}/sitemap-index\\.xml`))
   assert.doesNotMatch(sitemap, /guides\/getting-started/u)
   assert.ok(pagefind.some((file) => file.startsWith("pagefind.")))
