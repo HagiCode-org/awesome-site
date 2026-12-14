@@ -22,3 +22,26 @@ Part of the [HagiCode](https://hagicode.com/) ecosystem. HagiCode is an AI workb
 3. Open a collection and read it. Use the language switcher to read it in any of the ten languages.
 4. Follow the link to the original source repository. Links to untrusted sites ask you to confirm the destination first.
 5. Subscribe to the RSS feed of your language to follow updates.
+
+## Development
+
+Requires Node.js 24+, Git with submodule support, and pnpm, which is pinned in `package.json` (run `corepack enable` once).
+
+```bash
+git submodule update --init --recursive    # initializes data/ (awesome-site-data)
+pnpm install
+pnpm run dev                               # http://localhost:36265
+SITE_URL=http://localhost:36265 pnpm run build
+SITE_URL=http://localhost:36265 pnpm test  # run after a build
+pnpm run content:check                     # validate the collection data
+```
+
+`SITE_URL` (an absolute HTTP(S) URL) is required for `check`, `build`, `test` and `preview`. `dev` defaults it to `http://localhost:36265`.
+
+## Repository layout
+
+- `src/`: Astro and Starlight source (components, content collections, the content plugin)
+- `data/`: the `awesome-site-data` submodule with the collection data; read-only from this repository
+- `scripts/`: the `content:*` pipeline and the publish-time checks
+- `test/`: `node --test` suites
+- `.github/workflows/`: CI and the GitHub Pages publish workflow
