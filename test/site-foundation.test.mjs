@@ -129,9 +129,9 @@ void test("built pages use Awesome Site identity, local routes, shared shell, an
   assert.match(home, /Awesome Site/u)
   assert.equal((home.match(/class="hagilight-site-links\b/gu) ?? []).length, 1)
   // Footer links carry campaign parameters after the source and medium, so match the prefix only.
-  assert.match(home, /href="https:\/\/www\.hagicode\.com\/en-US\/desktop\/\?utm_source=awesome-sites&amp;utm_medium=footer[^"]*"[^>]*>Download HagiCode</u)
-  assert.match(home, /href="https:\/\/github\.com\/HagiCode-org\/site"[^>]*>GitHub</u)
-  assert.match(home, /href="https:\/\/tasks\.hagicode\.com\/\?utm_source=awesome-sites&amp;utm_medium=footer[^"]*"[^>]*>HagiTask</u)
+  assert.match(home, /href="https:\/\/www\.hagicode\.com\/en-US\/desktop\/\?utm_source=awesome-sites&amp;utm_medium=footer[^"]*"[^>]*>(?:<span[^>]*><\/span>)?Download HagiCode</u)
+  assert.match(home, /href="https:\/\/github\.com\/HagiCode-org\/site"[^>]*>(?:<span[^>]*><\/span>)?GitHub</u)
+  assert.match(home, /href="https:\/\/tasks\.hagicode\.com\/\?utm_source=awesome-sites&amp;utm_medium=footer[^"]*"[^>]*>(?:<span[^>]*><\/span>)?HagiTask</u)
   // The footer lists the other sites but never this one (links.siteId matches the related-sites id).
   // Hagilight groups footer links into purpose-based columns (`nav[data-column]`), not one related-sites section.
   const relatedSites = [...home.matchAll(/<nav\b[^>]*\bdata-column="[^"]+"[\s\S]*?<\/nav>/gu)].map((match) => match[0]).join("")
