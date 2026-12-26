@@ -10,6 +10,7 @@ import { unified } from "@astrojs/markdown-remark"
 import rehypeRaw from "rehype-raw"
 import { normalizeCatalogTags } from "./src/catalog-tags.mjs"
 import { awesomeContent, awesomeSourceImages } from "./src/plugins/awesome-content.mjs"
+import { THEME_CLASS_SYNC_SCRIPT } from "./src/lib/theme-class-sync.mjs"
 
 const rawSiteUrl = process.env.SITE_URL ?? (process.argv[2] === "dev" ? "http://localhost:36265" : undefined)
 
@@ -127,6 +128,8 @@ export default defineConfig({
         PageFrame: "./src/components/PageFrame.astro",
       },
       customCss: ["./src/styles/site.css"],
+      // Sets the `dark` class on <html> for @hagicode/ui tokens; runs before the stylesheets load.
+      head: [{ tag: "script", content: THEME_CLASS_SYNC_SCRIPT }],
       plugins: [
         hagilight({
           contentComponents: { pageTitle: false },

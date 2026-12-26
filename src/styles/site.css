@@ -1,5 +1,74 @@
+@import "@hagicode/ui/theme.css";
+
 :root {
   --sl-content-width: 50rem;
+}
+
+/*
+ * HagiCode UI mapping. The palette is hagilight's Forest preset (data-hagilight-theme="forest", the default), so the
+ * brand and neutral mapping is scoped to it; the other presets keep their own Starlight tokens.
+ *
+ * Light values come from :root, dark values from .dark (set on <html> by src/lib/theme-class-sync.mjs). The dark
+ * block is more specific, so it wins while both apply. Brand values repeat the --awesome-signal and --awesome-ink
+ * pairs of the welcome block below: #476619 on white and #b8ee75 on the dark page.
+ */
+:root[data-hagilight-theme="forest"] {
+  /* Brand: awesome-site's own signal colour, not forest's. */
+  --primary: #476619;
+  --primary-foreground: #fff;
+  --primary-text: #476619;
+  --ring: #476619;
+
+  /* Link and accent text read --primary-text in both modes. */
+  --sl-color-text-accent: var(--primary-text);
+
+  /* Radii: the Starlight radius tokens map to the theme radius. */
+  --sl-radius-sm: var(--radius);
+  --sl-radius-md: var(--radius);
+  --sl-radius-lg: var(--radius);
+
+  /* Code blocks: Expressive Code draws the frame at --ec-brdRad plus the border width. */
+  --ec-brdRad: calc(var(--radius) - var(--ec-brdWd, 1px));
+}
+
+:root.dark[data-hagilight-theme="forest"] {
+  --primary: #b8ee75;
+  --primary-foreground: #192510;
+  --primary-text: #b8ee75;
+  --ring: #b8ee75;
+}
+
+/*
+ * Neutrals. Forest sets Starlight's grey ramp and surfaces for each mode at specificity (0,3,0), so this block uses
+ * (0,4,0) to win whatever the stylesheet order. Each step takes the theme.css role Starlight uses it for: text
+ * (foreground, muted-foreground), rules (border), tonal grouping (muted), panels (card) and the page (background).
+ * The blue-grey neutrals of theme.css replace forest's green ones. It applies only while data-theme is set, which
+ * Starlight always sets on <html>.
+ */
+:root:root[data-hagilight-theme="forest"][data-theme] {
+  --sl-color-white: var(--foreground);
+  --sl-color-gray-1: var(--foreground);
+  --sl-color-gray-2: var(--foreground);
+  --sl-color-gray-3: var(--muted-foreground);
+  --sl-color-gray-4: var(--muted-foreground);
+  --sl-color-gray-5: var(--border);
+  --sl-color-gray-6: var(--muted);
+  --sl-color-gray-7: var(--card);
+
+  --sl-color-bg: var(--background);
+  --sl-color-bg-nav: var(--card);
+  --sl-color-bg-sidebar: var(--card);
+  --sl-color-bg-inline-code: var(--card);
+
+  /* Starlight's header and sidebar rules and the heading rules use the hairline tokens, which Forest resolves to
+     gray-6 (light) and the dark ink (dark). They take the border role so the rules stay visible. */
+  --sl-color-hairline-light: var(--border);
+  --sl-color-hairline: var(--border);
+  --sl-color-hairline-shade: var(--border);
+}
+
+:root[data-hagilight-theme="forest"] .expressive-code .copy button {
+  border-radius: var(--radius);
 }
 
 :focus-visible {
@@ -49,7 +118,7 @@
   max-height: min(90vh, 48rem);
   overflow: auto;
   border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0.75rem;
+  border-radius: var(--radius);
   padding: clamp(1.25rem, 4vw, 2rem);
   color: var(--sl-color-text);
   background: var(--sl-color-bg);
@@ -104,7 +173,7 @@
   justify-content: center;
   min-height: 2.75rem;
   border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0.4rem;
+  border-radius: var(--radius);
   padding: 0.55rem 0.85rem;
   color: var(--sl-color-text);
   background: var(--sl-color-bg);
@@ -227,7 +296,7 @@
   gap: 0.75rem;
   min-height: 2.75rem;
   padding: 0.65rem 1rem;
-  border-radius: 0.4rem;
+  border-radius: var(--radius);
   font-size: 0.9rem;
   font-weight: 600;
   line-height: 1.5;
@@ -440,7 +509,7 @@
   min-height: 2.75rem;
   padding: 0.5rem 0.85rem 0.5rem 2.5rem;
   border: 1px solid var(--awesome-line);
-  border-radius: 0.4rem;
+  border-radius: var(--radius);
   color: var(--sl-color-white);
   background: var(--sl-color-bg-nav);
   font: inherit;
@@ -502,7 +571,7 @@
   gap: 0.75rem;
   min-height: 2.25rem;
   padding: 0.4rem 0.75rem;
-  border-radius: 0.4rem;
+  border-radius: var(--radius);
   color: var(--sl-color-gray-2);
   font-size: 0.875rem;
   line-height: 1.4;
@@ -578,7 +647,7 @@
   flex-direction: column;
   gap: 0.1rem;
   padding: 0.45rem 0.75rem;
-  border-radius: 0.4rem;
+  border-radius: var(--radius);
   color: var(--sl-color-white);
   line-height: 1.4;
 }
