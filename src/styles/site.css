@@ -883,3 +883,11 @@
 .hagilight-promoto .hagilight-promoto__cta:focus-visible {
   background: color-mix(in srgb, var(--sl-color-text-accent) 82%, var(--sl-color-white));
 }
+
+.awesome-welcome-community {
+  --hagilight-qq-surface: var(--sl-color-bg);
+  --hagilight-qq-text: var(--sl-color-text);
+  --hagilight-qq-accent: var(--sl-color-text-accent);
+  --hagilight-qq-on-accent: var(--sl-color-bg);
+  margin-top: 0.75rem;
+}
