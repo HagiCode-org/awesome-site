@@ -34,7 +34,8 @@ Requires Node.js 24+ and Git with submodule support. `SITE_URL` (absolute HTTP(S
 - `scripts/content-pipeline.mjs`: `content:*` pipeline; `scripts/source-reviews.mjs`, `scripts/data-root.mjs`: ledger and data-root helpers; `scripts/validate-production-origin.mjs`: publish-time `SITE_URL` check
 - `src/plugins/awesome-content.mjs`: Starlight content plugin; `src/components/`: Astro components; `src/content.config.ts`: content collections
 - `src/external-link-policy.mjs`, `src/outbound-tracking.mjs`, `src/analytics-locations.mjs`: external-link warning allowlists and GA click-event tagging
-- `test/`: `node --test` suites (content pipeline, site foundation, publish workflow, analytics, external-link warning, source reviews, home welcome)
+- `src/lib/theme-class-sync.mjs`: inline head script (wired in `astro.config.mjs`) that sets the `dark` class on `<html>` for the `@hagicode/ui` tokens; `test/theme-adoption.test.mjs` pins `@hagicode/ui` exactly and rejects hard-coded hex colours in `site.css` beyond the brand pairs
+- `test/`: `node --test` suites (content pipeline, site foundation, publish workflow, analytics, external-link warning, source reviews, home welcome, theme adoption)
 - `.github/workflows/`: `ci.yml` (check, build, test, preview smoke test) and `deploy-gh-pages.yml`; `.github/gh-pages/` holds `esa.jsonc` and `wrangler.jsonc` copied into the publication payload
 
 ## Agent Guidelines
